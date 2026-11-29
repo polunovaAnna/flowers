@@ -30,6 +30,10 @@
         height: 100%;
         object-fit: cover;
         object-position: center 40%;
+
+        &--empty {
+            background: $color-accent;
+        }
     }
 
     &__arrow {

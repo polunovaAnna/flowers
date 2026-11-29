@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PHOTO_SIZE } from "../constants";
 
-export function Photo({ src, alt, className, priority = false }) {
+export function Photo({ src, alt, className, width=PHOTO_SIZE, height=PHOTO_SIZE, priority = false }) {
 	const [failed, setFailed] = useState(false);
 
 	if (failed) {
