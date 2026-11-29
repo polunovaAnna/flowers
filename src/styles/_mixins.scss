@@ -12,6 +12,12 @@
     }
 }
 
+@mixin desktop-up {
+    @media (min-width: $breakpoint-desktop) {
+        @content;
+    }
+}
+
 @mixin container {
     width: 100%;
     max-width: $container-max;

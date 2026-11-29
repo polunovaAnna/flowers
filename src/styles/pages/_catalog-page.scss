@@ -4,7 +4,7 @@
 .catalog {
     &__grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: $space-3;
         margin: 0;
         padding: 0;
@@ -39,12 +39,9 @@
     
     &__filters {
         display: none;
-        flex: 0 0 220px;
         flex-direction: column;
-        position: sticky;
-        top: $space-4;
-        max-height: calc(100dvh - #{$header-height + $space-4 * 2});
-        overflow-y: auto;
+        top: $space-3;
+
     
         &--open {
             display: flex;
@@ -98,7 +95,6 @@
 
     @include tablet-up {
         &__grid {
-            grid-template-columns: repeat(3, 1fr);
             gap: $space-4;
         }
 
@@ -129,6 +125,12 @@
             margin-bottom: 0;
             padding-top: $space-2;
             background: $color-bg;
+        }
+    }
+
+    @include desktop-up {
+        &__grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
         }
     }
 }
