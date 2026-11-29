@@ -19,8 +19,8 @@ export function Photo({ src, alt, className, width=PHOTO_SIZE, height=PHOTO_SIZE
 			src={src}
 			alt={alt}
 			className={className}
-			width={PHOTO_SIZE}
-			height={PHOTO_SIZE}
+			width={width}
+			height={height}
 			loading={priority ? "eager" : "lazy"}
 			onError={() => setFailed(true)}
 		/>
