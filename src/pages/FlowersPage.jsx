@@ -5,7 +5,7 @@ import { useFetch } from "../hooks/useFetch";
 import { useFilteredList } from "../hooks/useFilteredList";
 import { PRICE_NAME_SORTERS, SORT_OPTIONS } from "../utils/sorters";
 import { OCCASION_LABELS } from "../utils/labels";
-import { MOBILE_QUERY, PAGE_SIZE_DESKTOP, PAGE_SIZE_MOBILE} from "../constants";
+import { DESKTOP_QUERY, PAGE_SIZE_THREE_COLUMNS, PAGE_SIZE_TWO_COLUMNS } from "../constants";
 import { PriceRange } from "../components/PriceRange";
 import { Pagination } from "../components/Pagination";
 import { usePagination } from "../hooks/usePagination";
@@ -38,10 +38,10 @@ export function FlowersPage() {
     );
     const [filtersOpen, setFiltersOpen] = useState(false);
 
-    const isMobile = useMediaQuery(MOBILE_QUERY);
+    const isThreeColumns = useMediaQuery(DESKTOP_QUERY);
     const { page, setPage, totalPages, pageItems } = usePagination(
         visibleItems,
-        isMobile ? PAGE_SIZE_MOBILE : PAGE_SIZE_DESKTOP
+        isThreeColumns ? PAGE_SIZE_THREE_COLUMNS : PAGE_SIZE_TWO_COLUMNS,
     );
 
     const handlePageChange = (nextPage) => {

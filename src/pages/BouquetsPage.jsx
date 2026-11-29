@@ -10,7 +10,7 @@ import { usePagination } from '../hooks/usePagination';
 import { OCCASION_LABELS } from '../utils/labels';
 import { PRICE_NAME_SORTERS, SORT_OPTIONS } from '../utils/sorters';
 import { useScrollToTop } from "../hooks/useScrollToTop";
-import { MOBILE_QUERY, PAGE_SIZE_DESKTOP, PAGE_SIZE_MOBILE } from "../constants";
+import { DESKTOP_QUERY, PAGE_SIZE_THREE_COLUMNS, PAGE_SIZE_TWO_COLUMNS } from "../constants";
 import { ErrorMessage } from '../components/ErrorMessage';
 import { SearchInput } from '../components/SearchInput';
 import { FilterGroup } from '../components/FilterGroup';
@@ -35,10 +35,10 @@ export function BouquetsPage() {
         onChange: scrollToTop
     });
 
-    const isMobile = useMediaQuery(MOBILE_QUERY);
+    const isThreeColumns = useMediaQuery(DESKTOP_QUERY);
     const { page, setPage, totalPages, pageItems } = usePagination(
         visibleItems,
-        isMobile ? PAGE_SIZE_MOBILE : PAGE_SIZE_DESKTOP
+        isThreeColumns ? PAGE_SIZE_THREE_COLUMNS : PAGE_SIZE_TWO_COLUMNS,
     );
 
     const occasions = useMemo(() => {
