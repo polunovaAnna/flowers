@@ -102,7 +102,7 @@ export function FlowersPage() {
                     aria-controls="flowers-filters"
                 >
                     {filtersOpen ? 'Сховати фільтри' : 'Фільтри'}
-                    {activeFiltersCount > 0 && `( ${activeFiltersCount})`}
+                    {activeFiltersCount > 0 && ` (${activeFiltersCount})`}
                 </button>
             </div>
 
