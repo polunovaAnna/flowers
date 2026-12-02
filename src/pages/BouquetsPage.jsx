@@ -134,9 +134,9 @@ export function BouquetsPage() {
                     ) : (
                         <>
                             <ul className="catalog__grid">
-                                {pageItems.map((bouquet) => (
+                                {pageItems.map((bouquet, index) => (
                                     <li key={bouquet.id}>
-                                        <BouquetCard bouquet={bouquet} />
+                                        <BouquetCard bouquet={bouquet} priority={index < 3} />
                                     </li>
                                 ))}
                             </ul>
