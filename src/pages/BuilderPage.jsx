@@ -77,8 +77,8 @@ export function BuilderPage() {
     if (isLoading) return <Spinner label="Готуємо конструктор..." />;
     if (error) return <ErrorMessage message={error.message} />;
 
-    const renderFlower = (flower) => (
-        <FlowerCard key={flower.id} flower={flower}>
+    const renderFlower = (flower, index) => (
+        <FlowerCard key={flower.id} flower={flower} priority={index < 6}>
             <QuantityStepper
                 label={flower.name}
                 quantity={quantities[flower.id] ?? 0}
